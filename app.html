@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دفتر الخزنة — اقفل يومك واعرف الفرق فين</title>
+<meta name="description" content="دفتر خزنة للمحل: مبيعات كاش ومصاريف نثرية وسحوبات، والعدّ الفعلي آخر اليوم — والفرق يطلع لك على طول. على جهازك من غير حساب.">
+<style>
+:root{--cream:#f7f2e8;--card:#fff;--ink:#1c1a17;--muted:#6f665a;--accent:#1f6b4f;--num:#a35a24;--line:#e7e0d3;--bad:#a8321f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.top{background:var(--accent);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:54px}
+.top b{font-size:15px}
+.top a{margin-inline-start:auto;color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:999px}
+h1{font-size:25px;line-height:1.35;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:18px}
+.panel h2{margin:0 0 14px;font-size:18px}
+.fld{display:flex;flex-direction:column;justify-content:flex-end;margin-bottom:12px}
+.fld>span{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:5px}
+.fld input,.fld select{width:100%;height:44px;box-sizing:border-box;border:1px solid var(--line);border-radius:11px;padding:0 12px;font:inherit;font-size:14.5px;background:#fff;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.btn{width:100%;border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:800;font-size:15px;background:var(--accent);color:#fff;cursor:pointer}
+.btn.alt{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:6px 0 0}
+.actions .btn{width:auto;flex:1;min-width:130px}
+.fld .btn{height:44px;padding:0 16px;font-size:14.5px}
+.err{color:var(--bad);font-size:13px;font-weight:700;margin:2px 0 8px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:right;font-size:11.5px;color:var(--muted);font-weight:800;border-bottom:1px solid var(--line);padding:6px 4px}
+td{padding:8px 4px;border-bottom:1px solid #f0ece2;vertical-align:middle}
+td.n{white-space:nowrap;font-weight:800;unicode-bidi:isolate;direction:ltr;text-align:right}
+.neg{color:var(--bad)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+.box{background:#faf7f0;border-radius:12px;padding:11px 13px}
+.box .l{font-size:12px;color:var(--muted);font-weight:800;margin-bottom:2px}
+.box .v{font-size:19px;font-weight:800;unicode-bidi:isolate;direction:ltr;text-align:right}
+.mini{background:#fff;border:1px solid var(--line);border-radius:8px;color:var(--bad);font-weight:800;font-size:12px;padding:4px 9px;cursor:pointer;white-space:nowrap}
+.empty{color:var(--muted);font-size:14px;margin:6px 0 0}
+.foot{color:var(--muted);font-size:12.5px;margin:26px 0 40px}
+.tag{font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:#f1ece0;color:var(--muted)}
+.tag.in{background:#e8f1ec;color:var(--accent)}
+.tag.out{background:#fdece7;color:var(--bad)}
+@media print{.top,.panel,.foot,h1,.sub,.mini,.actions,.stat{display:none!important}.wrap{max-width:none;padding:0}#dayPanel{border:0;padding:0 8mm}#movePanel,#daysPanel{display:none!important}}
+@media (max-width:560px){.stat{grid-template-columns:1fr 1fr}.stat .box:last-child{grid-column:1/-1}.two,.three{grid-template-columns:1fr}#dayPanel th,#dayPanel td{font-size:12px;padding:6px 3px}}
+</style></head><body>
+<div class="top"><div class="wrap"><b>دفتر الخزنة</b><a href="./">الصفحة</a></div></div>
+<div class="wrap">
+<h1>الدرج فيه كام، والفرق فين؟</h1>
+<p class="sub">سجّل مبيعات الكاش والمصاريف النثرية والسحوبات، وفي آخر اليوم عدّ الدرج واكتب الرقم — الدفتر يقولك الفرق بكام ولو فيه عجز في أنهي يوم.</p>
+
+<div class="panel" id="movePanel">
+  <h2>١. حركة</h2>
+  <div class="two">
+    <label class="fld"><span>اليوم</span><input id="m-date" type="date"></label>
+    <label class="fld"><span>نوع الحركة</span>
+      <select id="m-kind">
+        <option value="cash">مبيعات كاش (داخل)</option>
+        <option value="card">مبيعات فيزا (بره الدرج)</option>
+        <option value="exp">مصروف نثري (خارج)</option>
+        <option value="out">سحب / عهدة (خارج)</option>
+        <option value="count">العدّ الفعلي في الدرج</option>
+      </select>
+    </label>
+  </div>
+  <div class="two">
+    <label class="fld"><span>المبلغ</span><input id="m-amt" type="text" inputmode="numeric" placeholder="1500"></label>
+    <label class="fld"><span>ملاحظة</span><input id="m-note" placeholder="مثال: فكة الصبح / أكياس"></label>
+  </div>
+  <p class="err" id="m-err"></p>
+  <div class="actions"><button class="btn" id="m-add">ضيف الحركة</button></div>
+</div>
+
+<div class="panel" id="daysPanel">
+  <h2>٢. الأيام</h2>
+  <div class="stat">
+    <div class="box"><div class="l">متوقع في الدرج النهاردة</div><div class="v" id="t-exp">0</div></div>
+    <div class="box"><div class="l">العدّ الفعلي</div><div class="v" id="t-count">—</div></div>
+    <div class="box"><div class="l">الفرق</div><div class="v" id="t-diff">—</div></div>
+  </div>
+  <div class="tw"><table><thead><tr><th>اليوم</th><th>متوقع</th><th>عدّ</th><th>فرق</th><th></th></tr></thead><tbody id="d-rows"></tbody></table></div>
+  <p class="empty" id="d-empty">لسه مفيش أيام مسجلة. ضيف أول حركة من فوق.</p>
+</div>
+
+<div class="panel" id="dayPanel">
+  <h2>٣. تفاصيل اليوم</h2>
+  <p class="empty" id="k-empty">اختار يوم من الجدول فوق، وهتلاقي حركاته هنا.</p>
+  <div class="tw" id="k-wrap" style="display:none"><table><thead><tr><th>الحركة</th><th>المبلغ</th><th>ملاحظة</th><th></th></tr></thead><tbody id="k-rows"></tbody></table></div>
+  <div class="actions" id="k-actions" style="display:none"><button class="btn alt" id="k-print">اطبع إقفال اليوم</button></div>
+</div>
+
+<p class="foot">كل حاجة بتتحفظ على جهازك في المتصفح، مفيش سيرفر ولا حساب. خد نسخة بالطباعة آخر كل يوم.</p>
+</div>
+<script>
+var KEY='khazna-v1';
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'{}');return {mov:s.mov||[]}}catch(e){return {mov:[]}}}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+function val(id){var e=document.getElementById(id);return e?(e.value||'').trim():''}
+function num(x){var s=String(x==null?'':x).replace(/[\u0660-\u0669]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[^\d.\-]/g,'');var n=parseFloat(s);return isFinite(n)?n:0}
+function plain(n){return (Math.round(n*100)/100).toLocaleString('en-US')}
+function p2(n){return (n<10?'0':'')+n}
+function todayISO(){var d=new Date();return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function kindLabel(k){return k==='cash'?'مبيعات كاش':k==='card'?'مبيعات فيزا':k==='exp'?'مصروف':k==='out'?'سحب/عهدة':'العدّ'}
+function kindTag(k){return k==='cash'?'<span class="tag in">مبيعات كاش</span>':k==='card'?'<span class="tag">مبيعات فيزا</span>':k==='exp'?'<span class="tag out">مصروف</span>':k==='out'?'<span class="tag out">سحب</span>':'<span class="tag">العدّ</span>'}
+function days(s){var o={};s.mov.forEach(function(m){o[m.date]=o[m.date]||[]});return Object.keys(o).sort().reverse()}
+function expected(s,d){var t=0;s.mov.forEach(function(m){if(m.date!==d)return;if(m.kind==='cash')t+=m.amt;if(m.kind==='exp'||m.kind==='out')t-=m.amt});return Math.round(t*100)/100}
+function counted(s,d){var v=null;s.mov.forEach(function(m){if(m.date===d&&m.kind==='count')v=m.amt});return v}
+var current=null;
+
+function renderDays(){
+  var s=load(),ds=days(s),t=todayISO();
+  var exp=expected(s,t),cnt=counted(s,t);
+  document.getElementById('t-exp').textContent=plain(exp);
+  document.getElementById('t-count').textContent=cnt==null?'—':plain(cnt);
+  var d0=cnt==null?null:Math.round((cnt-exp)*100)/100;
+  var el=document.getElementById('t-diff');
+  el.textContent=d0==null?'—':plain(d0);
+  el.className='v'+(d0!==null&&d0!==0?' neg':'');
+  document.getElementById('d-rows').innerHTML=ds.map(function(d){
+    var e=expected(s,d),c=counted(s,d),df=c==null?null:Math.round((c-e)*100)/100;
+    return '<tr><td>'+d+(d===t?' <span class="tag in">النهاردة</span>':'')+'</td><td class="n">'+plain(e)+'</td>'+
+      '<td class="n">'+(c==null?'—':plain(c))+'</td>'+
+      '<td class="n'+(df?' neg':'')+'">'+(df==null?'—':plain(df))+'</td>'+
+      '<td><button class="mini" style="color:#1f6b4f" data-open="'+d+'">تفاصيل</button></td></tr>';
+  }).join('');
+  document.getElementById('d-empty').style.display=ds.length?'none':'block';
+  Array.prototype.forEach.call(document.querySelectorAll('#d-rows [data-open]'),function(b){
+    b.onclick=function(){current=b.getAttribute('data-open');renderDays();renderDay()};
+  });
+}
+
+function renderDay(){
+  var s=load(),d=current;
+  var has=!!d&&s.mov.some(function(m){return m.date===d});
+  document.getElementById('k-empty').style.display=has?'none':'block';
+  document.getElementById('k-wrap').style.display=has?'block':'none';
+  document.getElementById('k-actions').style.display=has?'flex':'none';
+  if(!has){document.getElementById('k-rows').innerHTML='';return}
+  document.getElementById('k-rows').innerHTML=s.mov.filter(function(m){return m.date===d}).map(function(m){
+    return '<tr><td>'+kindTag(m.kind)+'</td><td class="n">'+plain(m.amt)+'</td><td>'+(m.note?esc(m.note):'—')+'</td>'+
+      '<td><button class="mini" data-del="'+m.id+'">امسح</button></td></tr>';
+  }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('#k-rows [data-del]'),function(b){
+    b.onclick=function(){
+      var s2=load(),id=b.getAttribute('data-del');
+      s2.mov=s2.mov.filter(function(m){return m.id!==id});save(s2);renderDays();renderDay();
+    };
+  });
+}
+
+document.getElementById('m-add').onclick=function(){
+  var err=document.getElementById('m-err'),amt=num(val('m-amt'));
+  if(amt<0){err.textContent='المبلغ لازم يكون رقم موجب.';return}
+  if(amt===0){err.textContent='اكتب المبلغ بالأرقام.';return}
+  err.textContent='';
+  var s=load(),kind=document.getElementById('m-kind').value,date=val('m-date')||todayISO();
+  if(kind==='count'){
+    s.mov=s.mov.filter(function(m){return !(m.date===date&&m.kind==='count')});
+  }
+  s.mov.push({id:'x'+Date.now()+Math.floor(Math.random()*999),date:date,kind:kind,amt:amt,note:val('m-note')});
+  save(s);
+  document.getElementById('m-amt').value='';document.getElementById('m-note').value='';
+  current=date;renderDays();renderDay();
+  var b=this;b.textContent='اتضافت ✓';setTimeout(function(){b.textContent='ضيف الحركة'},1200);
+};
+
+document.getElementById('k-print').onclick=function(){window.print()};
+
+(function init(){
+  var d=document.getElementById('m-date');if(!d.value)d.value=todayISO();
+  renderDays();renderDay();
+})();
+</script>
+<script src="license-lite.js"></script>
+<script>Lic.init({product:'khazna',trialDays:7});</script>
+</body></html>
